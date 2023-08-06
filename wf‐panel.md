@@ -4,6 +4,13 @@
 
 ![screenshot](https://github.com/WayfireWM/wf-shell/assets/50048443/ca6c50e6-330f-4645-afc9-eeae076e4587)
 
+On the screenshot:
+```ini
+widgets_left = menu window-list
+widgets_center = launchers
+widgets_right = notifications tray volume battery clock
+```
+
 ## General configuration
 
 ### `css_path`
@@ -239,6 +246,8 @@ widgets_left = menu spacing4 launchers
 ### `tray`
 
 System tray: an area with icons provided by applications to interact with them from your panel. Left-click an item's icon to trigger its action, middle-click to trigger its secondary action, right-click to open its context menu. Implements [StatusNotifierItem](https://freedesktop.org/wiki/Specifications/StatusNotifierItem/) specification.
+
+_Hint_: add `blueman-applet` and `nm-applet` to Wayfire's [autostart list](https://github.com/WayfireWM/wayfire/wiki/Configuration#autostart) to get bluetooth and network indicators in the tray.
 
 #### `tray_smooth_scrolling_threshold`
 
