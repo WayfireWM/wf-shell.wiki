@@ -181,12 +181,89 @@ Sets the logout command. Leave empty to use the `wf-panel`'s built-in logout int
 
 ### `notifications`
 
+This is a notifications center: it shows and stores desktop notifications. The "Do Not Disturb" mode can be toggled with a middle click.
+
+#### `notifications_autohide_timeout`
+
+Sets how long (in seconds) a new notification is being displayed to the user when the notification appears. The default value is `2.5`.
+
+#### `notifications_critical_in_dnd`
+
+Sets if critical notification are shown in "Do Not Disturb" mode. Enabled by default.
+
+#### `notifications_icon_size`
+
+Sets the icon size. The default value is `32`.
+
 ### `network`
+
+Displays the network connection information: a status icon and a text label. 
+
+#### `network_status`
+
+Sets the content of the label:
+ - `0` — no text
+ - `1` — connection name (e.g. WiFi Network name)
+ - `2` ­— connection name with IP (displaying IP not implemented currently)
+
+Th default value is `1`.
+
+#### `network_status_font`
+
+Sets the font of the text. The default value is `default`. 
+
+#### `network_icon_size`
+
+Sets the size of the status icon. The default value is `32`.
+
+#### `network_icon_invert_color`
+
+Sets if the status icon should be inverted. Disabled by default.
+
+#### `network_status_use_color`
+
+Sets if the text is colored. Disabled by default.
+
+#### `network_onclick_command`
+
+Sets the commend to be launched on click. The default value is `default` which opens the `gnome-control-center`'s connection section.
 
 ### `spacing`
 
+Inserts spacing between widgets. It's a special widget: to use it, just append the amount of pixels you want as a padding to the word "spacing" and use it as a plugin. For example:
+```ini
+# inserts 4px of spacing between menu and launchers
+widgets_left = menu spacing4 launchers
+```
+
 ### `tray`
+
+System tray: an area with icons provided by applications to interact with them from your panel. Left-click an item's icon to trigger its action, middle-click to trigger its secondary action, right-click to open its context menu. Implements [StatusNotifierItem](https://freedesktop.org/wiki/Specifications/StatusNotifierItem/) specification.
+
+#### `tray_smooth_scrolling_threshold`
+
+Sets the threshold to be used when for smooth scrolling. A technical thing, probably you don't care about it. The default value is `5`. 
+
+#### `tray_icon_size`
+
+Sets the size of the tray item's icons. The default value is `32`.
+
+#### `tray_menu_on_middle_click`
+
+"Swaps" middle-click and right-click so that middle-click opens an item's context menu and right-click triggers its secondary action. Disabled by default.
 
 ### `volume`
 
+Displays the volume state. Shows a popup with a current volume level when it's changed.
+
+#### `volume_display_timeout`
+
+Sets the timeout in seconds for the popup with is displayed when the volume level is changed. The default value is `2.5`.
+
+#### `volume_icon_size`
+
+Sets the icon size. The default value is `32`.
+
 ### `window-list`
+
+Displays a list of buttons representing currently open windows. Left click the button to minimize/unminimize the window. Right click activates a basic context menu. Drag-and-move the buttons to rearrange them.
