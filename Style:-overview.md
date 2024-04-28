@@ -79,7 +79,7 @@ Extra help can be found [here](https://docs.gtk.org/gtk3/css-overview.html).
 # Widget trees
 
 Most plugins are made up of multiple widgets, the widget tree for each are documented below.
-Each widget will list the GTK type selector (`window`, `button`, `box`) followed by either one class which is required or `no-class` which means it has no set class name. Any extra classes that may or may not be set follow (`.minimized`, `.maximized`, `.active`).
+Each widget will list the GTK type selector ([window](https://docs.gtk.org/gtk3/class.Window.html#css-nodes), [button](https://docs.gtk.org/gtk3/class.Button.html#css-nodes), [box](https://docs.gtk.org/gtk3/class.Box.html#css-nodes)) followed by either one class which is required or `no-class` which means it has no set class name. Any extra classes that may or may not be set follow (`.minimized`, `.maximized`, `.active`).
 
 Segments of the tree using `+` in place of `-` indicate multiples of the element are typical.
 
