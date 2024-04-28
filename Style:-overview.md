@@ -85,7 +85,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 
 ## Panel
 ```
-| - window .wf-panel .background
+| - window .wf-panel
   | - box no-class 
     | - box .left
     | - box .center
@@ -106,7 +106,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
   | - label no-class
 ```
 
-## Clock (popup)
+## Clock (Popup)
 
 ```
 | - popover .clock-popover
@@ -114,18 +114,28 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 
 ## Command Output 
-TODO
+```
+| - box .command-output-box
+  | + button .command-output
+    | - image no-class
+    | - label no-class
+```
 
 ## Launchers
-TODO
+```
+| - box .launchers
+  | + button .launcher
+    | - box no-class
+      | - image no-class
+```
 
-## Menu (button)
+## Menu (Button)
 ```
 | - box .menu-button 
   | - image .menu-icon
 ```
 
-## Menu (popup)
+## Menu (Popup)
 ```
 | - popover no-class
   | - box no-class
@@ -141,23 +151,55 @@ TODO
 ```
 
 ## Network
-TODO
+```
+| - button .network
+  | - box no-class
+    | - image no-class
+    | - label no-class
+```
 
-## Notifications
+## Notifications (Button)
+```
+| - button .notification-center
+  | - image no-class
+```
+
+## Notifications (Popup)
 TODO
 
 ## Separator
-TODO
+```
+| - separator .separator
+```
 
 ## Spacing
-TODO
+```
+| - box .spacing
+```
 
 ## Tray
-TODO
+```
+| - box .tray
+  | + button .tray-button
+    | - box no-class
+      | - image no-class
+```
 
 ## Volume (Button)
-TODO
+```
+| - button .volume
+  | - image no-class
+```
 
 ## Volume (Popup)
 TODO
 
+## Window List
+```
+| - scrolledwindow .window-list
+  | - box no-class
+    | + button .window-button .activated .minimized .maximized
+      | - box no-class
+        | - image no-class
+        | - label no-class
+```
