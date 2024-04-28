@@ -137,15 +137,25 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 
 ## Menu (Popup)
 ```
-| - popover no-class
+| - popover .menu-popover
   | - box no-class
     | - box no-class
-      | - scrolledwindow no-class
+      | - scrolledwindow .category-list-scroll
+        | - box .category-list
+          | + button .app-category
+            | - box no-class
+              | - image no-class
+              | - label no-class
+      | - scrolledwindow .app-list-scroll
         | - box no-class
-          | + button no-class
-      | - scrolledwindow no-class
-        | - flowbox no-class
-  | - entry no-class
+          | - flowbox .app-list
+            | + flowboxchild .app-button
+              | - eventbox no-class
+                | - box no-class
+                  | - image no-class
+                  | - label no-class
+              | - button .app-button-extras
+  | - entry .app-search
   | - box no-class
     | - button no-class
 ```
@@ -165,7 +175,11 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 
 ## Notifications (Popup)
-TODO
+```
+| - popover .notification-popover
+  | - scrolledwindow no-class
+    | - box no-class
+```
 
 ## Separator
 ```
@@ -192,7 +206,10 @@ TODO
 ```
 
 ## Volume (Popup)
-TODO
+```
+| - popover .volume-popover
+  | - scale no-class
+```
 
 ## Window List
 ```
