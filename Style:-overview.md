@@ -116,7 +116,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ## Command Output 
 ```
 | - box .command-output-box
-  | + button .command-output
+  | + button .command-output .icon-top .icon-bottom .icon-left .icon-right
     | - image no-class
     | - label no-class
 ```
