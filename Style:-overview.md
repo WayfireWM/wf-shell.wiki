@@ -179,6 +179,18 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 | - popover .notification-popover
   | - scrolledwindow no-class
     | - box no-class
+      | + revealer .notification
+        | - eventbox no-class
+          | - box no-class
+            | - box .top-bar
+              | - image app-icon
+              | - label app-name
+              | - label time
+            | - box .notification-contents
+              | - label no-class
+              | - image no-class
+            | - box .actions
+              | + button no-class
 ```
 
 ## Separator
