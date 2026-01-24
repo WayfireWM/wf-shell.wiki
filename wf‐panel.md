@@ -273,6 +273,55 @@ Sets the timeout in seconds for the popup with is displayed when the volume leve
 
 Sets the icon size. The default value is `32`.
 
+### `wp-mixer
+
+Displays the volume state and shows an almost full-featured mixer on click.
+
+The mixer allows for setting volume individually of apps, input and output devices, as well as selecting a default for the latter two.
+
+Supports scrolling on the icon to change the volume and muting. The volume that is changed depends on the setting :
+
+#### `wp_quick_target_choice`
+
+Accepts values `default_sink` for default output device, `default_source` for default input device and `last_change` for the last volume that changed. Defaults to `default_sink`.
+
+#### `wp_popup_on_change`
+
+When the volume of the above described "quick target changes", a popup is shown. Set to this `false` to disable this behavior. Defaults to `true`.
+
+#### `wp_slider_length`
+
+Change the length of the volume sliders. Defaults to `300`.
+
+#### `wp_scroll_sensitivity`
+
+Multiplier to the volume change when scrolling. Default is `1`.
+
+#### `wp_invert_scroll`
+
+Inverts which direction to scroll to lower/raise the volume. Defaults to `false`.
+
+#### `wp_icons_on_left`
+
+By default, the icons to mute/set devices as default are on the right. Set to this `true` to show them on the left. Defaults to `false`.
+
+#### `wp_spacing`
+
+Adjusts the spacing between elements of the mixer. Defaults to `8`.
+
+#### `wp_left_click_action`, `wp_middle_click_action`, `wp_right_click_action`
+
+Actions to execute when pressing the left, middle and right clicks on the widget. Available actions are :
+- `show_mixer` to pop up the whole mixer
+- `mute_quick_target` to mute the volume decided by the `wp_quick_target_choice` option
+- `show_quick_target` to show a reduced volume control, for the volume decided by the `wp_quick_target_choice` option
+
+Please note muting is not available for the left click. Left click defaults to `show_mixer`, middle click to `mute_quick_target` and right click to `show_quick_target`.
+
+#### `wp_icon_size`
+
+The size of the icons shown in the mixer and in the panel. Defaults to `32`.
+
 ### `window-list`
 
 Displays a list of buttons representing currently open windows. Left click the button to minimize/unminimize the window. Right click activates a basic context menu. Drag-and-move the buttons to rearrange them.
