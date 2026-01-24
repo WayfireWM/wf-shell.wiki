@@ -273,7 +273,7 @@ Sets the timeout in seconds for the popup with is displayed when the volume leve
 
 Sets the icon size. The default value is `32`.
 
-### `wp-mixer
+### `wp-mixer`
 
 Displays the volume state and shows an almost full-featured mixer on click.
 
@@ -288,6 +288,10 @@ Accepts values `default_sink` for default output device, `default_source` for de
 #### `wp_popup_on_change`
 
 When the volume of the above described "quick target changes", a popup is shown. Set to this `false` to disable this behavior. Defaults to `true`.
+
+#### `wp_popup_timeout`
+
+Number of seconds that the popup will appear for. Defaults to `2.5`.
 
 #### `wp_slider_length`
 
