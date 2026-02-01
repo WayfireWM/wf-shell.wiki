@@ -125,6 +125,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - box .language
   | - button no-class
+```
 
 ## Launchers
 ```
