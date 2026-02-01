@@ -96,7 +96,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - button .battery
   | - box no-class
-    | - image no-class
+    | - image .widget-icon
     | - label no-class
 ```
 
@@ -117,9 +117,14 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - box .command-output-box
   | + button .command-output .icon-top .icon-bottom .icon-left .icon-right
-    | - image no-class
+    | - image .command-icon-$NAME 
     | - label no-class
 ```
+
+## Language
+```
+| - box .language
+  | - button no-class
 
 ## Launchers
 ```
@@ -131,8 +136,8 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 
 ## Menu (Button)
 ```
-| - box .menu-button 
-  | - image .menu-icon
+| - popoverbutton .menu-button 
+  | - image .menu-icon .widget-icon
 ```
 
 ## Menu (Popup)
@@ -231,4 +236,37 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
       | - box no-class
         | - image no-class
         | - label no-class
+```
+
+## Wire plumber (Button)
+```
+| - popoverbutton .wireplumber .widget-icon
+```
+
+## Wire plumber (Popover)
+```
+| - popover .wireplumber-popover
+  | - box no-class
+    | - box no-class
+      | - label no-class
+      | - separator no-class
+      | - grid no-class
+        | - label no-class
+        | - scale no-class
+        | - button .widget-icon .wireplumber
+        | - button .widget-icon .wireplumber
+    | - separator no-class
+    | - box no-class
+      | - label no-class
+      | - separator no-class
+      | - grid no-class
+        | - label no-class
+        | - scale no-class
+        | - button no-class
+        | - button no-class
+    | - separator no-class
+    | - box no-class
+      | - label no-class
+      | - separator no-class
+
 ```
