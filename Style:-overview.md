@@ -170,8 +170,8 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - button .network
   | - box no-class
-    | - image no-class
-    | - label no-class
+    | - image .network-icon
+    | - label .excellent .good .weak .none
 ```
 
 ## Notifications (Button)
@@ -248,26 +248,30 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - popover .wireplumber-popover
   | - box no-class
-    | - box no-class
+    | - box .inputs
       | - label no-class
       | - separator no-class
-      | - grid no-class
+      | + grid .default .muted
         | - label no-class
         | - scale no-class
-        | - button .widget-icon .wireplumber
-        | - button .widget-icon .wireplumber
+        | - button .widget-icon .wireplumber .mute-toggle
+        | - button .widget-icon .wireplumber .default-button
     | - separator no-class
-    | - box no-class
+    | - box .outputs
       | - label no-class
       | - separator no-class
-      | - grid no-class
+      | + grid .default .muted
         | - label no-class
         | - scale no-class
-        | - button no-class
-        | - button no-class
+        | - button .widget-icon .wireplumber .mute-toggle
+        | - button .widget-icon .wireplumber .default-button
     | - separator no-class
-    | - box no-class
+    | - box .streams
       | - label no-class
       | - separator no-class
+      | + grid .muted
+        | - label no-class
+        | - scale no-class
+        | - button .widget-icon .wireplumber .mute-toggle
 
 ```
