@@ -61,7 +61,21 @@ Applications windows typically are on the `top` layer. The default value is `top
 
 ### `background_color`
 
-Sets the panel's background color. Has a special `gtk_headerbar` value which sets the background color to the headerbar color from the current theme. The default value is `gtk_headerbar`.
+Sets the panel's background color. Has a special `gtk_headerbar` value which sets the background color to the headerbar color from the current theme. The default value is `gtk_headerbar`
+
+Format follows GTK4 CSS color rules:   
+   rgba(R, G, B, A)   
+   R, G, B = integers 0–255   
+   A = float 0.0–1.0 (opacity)   
+   Alpha 1.0 = fully opaque, 0.0 = fully transparent   
+   8-digit hex format #RRGGBBAA is also supported   
+   If no background_color is set, it defaults to gtk_headerbar   
+
+Examples:   
+background_color = rgba(10, 50, 100, 0.7) #cool blue; 70% opacity (30% transparent)   
+background_color = \\#00FF0066  #bright green; 40% opacity (60% transparent)   
+background_color = gtk_headerbar   
+background_color = rgba(0, 0, 0, 0.6)  # black; 60% opacity   
 
 ## Available widgets
 
