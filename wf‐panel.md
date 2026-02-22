@@ -61,7 +61,7 @@ Applications windows typically are on the `top` layer. The default value is `top
 
 ### `background_color`
 
-Sets the panel's background color
+Sets the panel's background color   
 Examples:   
 background_color = rgba(10, 50, 100, 0.7) #cool blue; 70% opacity (30% transparent)   
 background_color = \\#00FF0066  #bright green; 40% opacity (60% transparent)   
