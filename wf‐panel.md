@@ -100,7 +100,7 @@ Displays the current datetime. Shows a popup with a simple calendar widget on cl
 
 #### `clock_format`
 
-Clock format to be displayed. See the full list of available format modifiers [here](https://help.gnome.org/users/gthumb/stable/gthumb-date-formats.html.en). The default value is `%e %A %H:%M`.
+Clock format to be displayed. See the full list of available format modifiers [here](https://lazka.github.io/pgi-docs/#GLib-2.0/classes/DateTime.html#GLib.DateTime.format). The default value is `%e %A %H:%M`.
 
 #### `clock_font`
 
