@@ -128,7 +128,7 @@ The command which output is used to update the item's tooltip. Supports [Pango M
 
 ##### `command_output_period_<name>`
 
-Time in seconds, sets how often the command is launched to get a new output and update the label. Set `0` to only update on startup and by clicking the item and `-1` to leave the label empty on startup. The default value is `0`.
+Time in seconds, sets how often the command is launched to get a new output and update the label. Set `0` to only update on startup. Set `-1` to only update by clicking the item and to leave the label empty on startup. The default value is `0`.
 
 ##### `command_output_icon_<name>`
 
