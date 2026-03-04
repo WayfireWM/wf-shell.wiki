@@ -23,4 +23,4 @@ An example configuration can be found in the file `wf-shell.ini.example`, alongs
 
 # Screenshots
 
-![Panel & Background demo](https://github.com/WayfireWM/wf-shell/blob/master/screenshot.png)
+![Panel & Background demo](https://github.com/WayfireWM/wf-shell/blob/master/gallery/default.png)
