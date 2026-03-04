@@ -1,7 +1,7 @@
 # wf-shell
 
 wf-shell is a repository which contains the various components needed to built a fully functional DE based around wayfire.
-Currently it has only a GTK-based panel, dock and background client.
+Currently it has a GTK-based panel, dock, background and locker client.
 
 # Dependencies
 
