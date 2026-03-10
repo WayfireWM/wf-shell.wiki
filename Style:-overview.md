@@ -239,39 +239,38 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
         | - label no-class
 ```
 
-## Wire plumber (Button)
+## wp-mixer (Button)
 ```
-| - popoverbutton .wireplumber .widget-icon
+| - popoverbutton .wp-mixer .widget-icon
 ```
 
-## Wire plumber (Popover)
+## wp-mixer (Popover)
 ```
-| - popover .wireplumber-popover
+| - popover .wp-mixer-popover
   | - box no-class
     | - box .inputs
       | - label no-class
       | - separator no-class
-      | + grid .default .muted
+      | + grid .default .wp-mixer-control .muted
         | - label no-class
         | - scale no-class
-        | - button .widget-icon .wireplumber .mute-toggle
-        | - button .widget-icon .wireplumber .default-button
-    | - separator no-class
+        | - button .widget-icon .mute-toggle
+        | - button .widget-icon .default-button
+    | - separator .out-in
     | - box .outputs
       | - label no-class
       | - separator no-class
-      | + grid .default .muted
+      | + grid .default .wp-mixer-control .muted
         | - label no-class
         | - scale no-class
-        | - button .widget-icon .wireplumber .mute-toggle
-        | - button .widget-icon .wireplumber .default-button
-    | - separator no-class
+        | - button .widget-icon .mute-toggle
+        | - button .widget-icon .default-button
+    | - separator .in-streams
     | - box .streams
       | - label no-class
       | - separator no-class
-      | + grid .muted
+      | + grid .wp-mixer-control .muted
         | - label no-class
         | - scale no-class
-        | - button .widget-icon .wireplumber .mute-toggle
-
+        | - button .widget-icon .mute-toggle
 ```
