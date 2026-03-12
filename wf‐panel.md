@@ -313,6 +313,10 @@ Inverts which direction to scroll to lower/raise the volume. Defaults to `false`
 
 By default, the icons to mute/set devices as default are on the right. Set to this `true` to show them on the left. Defaults to `false`.
 
+#### `wp_stack_categories`
+
+Gives a vertical layout to the mixer, where categories are stacked on top of each other. Defaults to `false`.
+
 #### `wp_spacing`
 
 Adjusts the spacing between elements of the mixer. Defaults to `8`.
@@ -328,7 +332,11 @@ Please note muting is not available for the left click. Left click defaults to `
 
 #### `wp_icon_size`
 
-The size of the icons shown in the mixer and in the panel. Defaults to `32`.
+The size of the icons shown in the mixer and in the panel. Defaults to `0`.
+
+#### `wp_popup_icon_size`
+
+The size of icons to be shown in the full mixer view. Defaults to `0`.
 
 ### `window-list`
 
