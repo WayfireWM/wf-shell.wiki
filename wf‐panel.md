@@ -333,3 +333,22 @@ The size of the icons shown in the mixer and in the panel. Defaults to `32`.
 ### `window-list`
 
 Displays a list of buttons representing currently open windows. Left click the button to minimize/unminimize the window. Right click activates a basic context menu. Drag-and-move the buttons to rearrange them.
+
+### `workspace-switcher`
+
+Requires the Wayfire IPC plugin to be enabled. Provides a representation of the workspaces and windows opened on them and allows switching between workspaces by clicking on their representation.
+
+#### `workspace_switcher_mode`
+
+The following modes are available:
+- `row` (default) displays the current row of workspaces. Scrolling on the widget allows changing rows.
+- `grid` displays all workspaces in a grid. At a high amount of vertical workspaces or small panel sizes, it can get hard to use.
+- `grid_popover` similar to the `grid`, but the widget itself only shows a representation that, on click, pops out a popup containing the representation of the workspaces that can be navigated with.
+
+#### `workspace_switcher_target_height`
+
+The target height that the widget takes in the panel. The width is deduced by the output’s dimensions. In `grid_popover` mode, this is also the size that each output in the popup takes. Defaults to `0`, which matches the panel’s minimal height setting.
+
+#### `workspace_switcher_render_views`
+
+A toggle for the previously described representation of windows. Defaults to `true`.
