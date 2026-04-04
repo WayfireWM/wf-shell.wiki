@@ -194,6 +194,15 @@ Sets the logout command. Leave empty to use the `wf-panel`'s built-in logout int
 
 This is a notifications center: it shows and stores desktop notifications. The "Do Not Disturb" mode can be toggled with a middle click.
 
+Note that to use it, you may have to disable the notifications interface with xdg desktop portals. This may be done by adding `org.freedesktop.impl.portal.Notifications=none` to your portal configuration. For example, the following configuration tries to use the `wlr` portal first (for screencast), then the gtk, then any, BUT it never uses a portal backend for notifications interfaces :
+
+```
+# $XDG_CONFIG_DIR/xdg-desktop-portal/portals.conf
+[preferred]
+default=wlr;gtk;*
+org.freedesktop.impl.portal.Notifications=none
+```
+
 #### `notifications_autohide_timeout`
 
 Sets how long (in seconds) a new notification is being displayed to the user when the notification appears. The default value is `2.5`.
