@@ -318,12 +318,14 @@ The font used to show the clock widget
 
 ## Weather Configuration
 
+[See this project for Weather data](https://github.com/Secret-Chest/open-weather-fetch)
+
 ### `weather_enable`
 Accepted Values: boolean
 
 Default Value: true
 
-Requires [Weather Data](/weather-data). If Weather data is unavailable then this setting is ignored and the widget is hidden
+Requires Weather data, see above. If Weather data is unavailable then this setting is ignored and the widget is hidden
 
 ### `weather_position`
 Accepted Values: [Positions](#positions)
