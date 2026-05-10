@@ -577,3 +577,9 @@ There are 9 locations in the lockscreen :
 | **bottom-left** | **bottom-center** | **bottom-right** |
 
 If multiple widgets are assigned to the same position then they are placed in name order, top-to-bottom
+
+# Font
+
+Font values are [CSS font: values](https://www.w3schools.com/cssref/pr_font_font.php)
+
+Good examples are `$size $family` like `10px sans serif` or `2em monospace`, but there is a lot more variety available
