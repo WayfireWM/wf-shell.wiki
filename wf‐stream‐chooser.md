@@ -33,3 +33,7 @@ As of last check (2025-05-17), wayfire will need to be restarted before these fu
 At this point it should Just Work™. Any attempt by a wayland aware application to stream will launch `wf-stream-chooser`.
 
 For easy testing try using [Mozilla GUM](https://mozilla.github.io/webrtc-landing/gum_test.html).
+
+## Configuration
+
+This application currently has no configuration options
