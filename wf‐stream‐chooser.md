@@ -28,6 +28,13 @@ plugins = ... foreign-toplevel copy-capture
 
 As of last check (2025-05-17), wayfire will need to be restarted before these fully enable.
 
+Also ensure you have an autostart option with 
+```
+00_environment = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY WAYFIRE_SOCKET XDG_CURRENT_DESKTOP=wayfire
+```
+
+As user services require this information to function
+
 ### Usage
 
 At this point it should Just Work™. Any attempt by a wayland aware application to stream will launch `wf-stream-chooser`.
