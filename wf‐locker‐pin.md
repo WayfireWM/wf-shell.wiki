@@ -14,3 +14,7 @@ On subsequent runs the user must first enter the current pin before choosing a n
 This is a convenient unlock option in `wf-locker` and is *not* highly secure. The pin is stored as a hash in the user configuration directory and is user writable/deletable. Removing or replacing the pin is simple and can be done by anyone who gains same user or better access to the machine.
 
 Please consider carefully your security model before using this feature.
+
+## Configuration
+
+This application currently has no configuration options
