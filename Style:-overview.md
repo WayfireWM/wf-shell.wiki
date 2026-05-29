@@ -239,19 +239,19 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
         | - label no-class
 ```
 
-## wp-mixer (Button)
+## Mixer (Button)
 ```
-| - popoverbutton .wp-mixer .widget-icon
+| - popoverbutton .mixer .widget-icon
 ```
 
-## wp-mixer (Popover)
+## Mixer (Popover)
 ```
-| - popover .wp-mixer-popover
+| - popover .mixer-popover
   | - box no-class
     | - box .inputs
       | - label no-class
       | - separator no-class
-      | + grid .default .wp-mixer-control .muted
+      | + grid .default .mixer-control .muted
         | - label no-class
         | - scale no-class
         | - button .widget-icon .mute-toggle
@@ -260,7 +260,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
     | - box .outputs
       | - label no-class
       | - separator no-class
-      | + grid .default .wp-mixer-control .muted
+      | + grid .default .mixer-control .muted
         | - label no-class
         | - scale no-class
         | - button .widget-icon .mute-toggle
@@ -269,7 +269,7 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
     | - box .streams
       | - label no-class
       | - separator no-class
-      | + grid .wp-mixer-control .muted
+      | + grid .mixer-control .muted
         | - label no-class
         | - scale no-class
         | - button .widget-icon .mute-toggle
