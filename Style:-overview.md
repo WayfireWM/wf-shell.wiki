@@ -103,6 +103,29 @@ Anything in brackets after classes is a explanation of the contents of the widge
   | - label no-class (The battery percentage)
 ```
 
+## Brightness
+```
+| - box .brightness
+  | - image no-class
+```
+
+## Brightness (Popup)
+```
+| - box no-class
+  | - box .this-monitor
+    | - label no-class (Labeled "This Monitor")
+    | - box no-class
+      | - label no-class (Labeled for monitor name)
+      | - scale no-class (Brightness control)
+  | - separator no-class
+  | - box .other-monitors
+    | - label no-class (Labeled "Other Monitors")
+    | + box no-class
+      | - box no-class
+        | - label no-class (Labeled for monitor name)
+        | - scale no-class (Brightness control)
+```
+
 ## Clock (Button)
 ```
 | - box .clock
