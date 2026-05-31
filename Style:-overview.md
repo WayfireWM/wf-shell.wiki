@@ -19,11 +19,11 @@ image, button {
 ## Zoom-on-hover for every icon
 `~/.config/wf-shell/css/hover-zoom.css`
 ```
-button image {
+image.widget-icon {
   transition: 200ms;
   -gtk-icon-transform: scale(1.0);
 }
-button:hover image{
+image.widget-icon:hover {
   transition: 200ms;
   -gtk-icon-transform: scale(1.4);
 }
