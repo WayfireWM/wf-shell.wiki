@@ -83,6 +83,8 @@ Each widget will list the GTK type selector ([window](https://docs.gtk.org/gtk3/
 
 Segments of the tree using `+` in place of `-` indicate multiples of the element are typical.
 
+Anything in brackets after classes is a explanation of the contents of the widget
+
 ## Panel
 ```
 | - window .wf-panel
@@ -94,50 +96,49 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 
 ## Battery
 ```
-| - button .battery
-  | - box no-class
+| - box .battery
+  | - overlay no-class
     | - image .widget-icon
-    | - label no-class
+    | - label no-class (The battery percentage)
+  | - label no-class (The battery percentage)
 ```
 
 ## Clock (Button)
 ```
-| - button .clock
-  | - label no-class
+| - box .clock
+  | - label no-class (The date/time string)
 ```
 
 ## Clock (Popup)
 
 ```
-| - popover .clock-popover
+| - popover .clock-popover .popover
   | - calendar no-class
 ```
 
 ## Command Output 
 ```
 | - box .command-output-box
-  | + button .command-output .icon-top .icon-bottom .icon-left .icon-right
+  | + box .command-output .icon-top .icon-bottom .icon-left .icon-right
     | - image .command-icon-$NAME 
     | - label no-class
 ```
 
 ## Language
 ```
-| - box .language
-  | - button no-class
+| - label .language (The 
 ```
 
 ## Launchers
 ```
 | - box .launchers
-  | + button .launcher
-    | - box no-class
-      | - image no-class
+  | + box .launcher (one each per launcher)
+    | - image no-class
 ```
 
 ## Menu (Button)
 ```
-| - popoverbutton .menu-button 
+| - box .menu-button 
   | - image .menu-icon .widget-icon
 ```
 
@@ -145,38 +146,84 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - popover .menu-popover
   | - box no-class
+    | - scrolledwindow .category-list-scroll
+      | - box .category-list
+        | + button .app-category (One for each category)
+          | - box no-class
+            | - image no-class
+            | - label no-class
+    | - scrolledwindow .app-list-scroll
+      | - box no-class
+        | - flowbox .app-list
+          | + flowboxchild .app-button (One each for every filtered app launcher)
+            | - eventbox no-class
+              | - box no-class
+                | - image no-class
+                | - label no-class
+            | - button .app-button-extras
+    | - entry .app-search
     | - box no-class
-      | - scrolledwindow .category-list-scroll
-        | - box .category-list
-          | + button .app-category
-            | - box no-class
-              | - image no-class
-              | - label no-class
-      | - scrolledwindow .app-list-scroll
-        | - box no-class
-          | - flowbox .app-list
-            | + flowboxchild .app-button
-              | - eventbox no-class
-                | - box no-class
-                  | - image no-class
-                  | - label no-class
-              | - button .app-button-extras
-  | - entry .app-search
-  | - box no-class
-    | - button no-class
+      | - button no-class (logout)
 ```
 
 ## Network
 ```
-| - button .network
+| - box .network
   | - box no-class
     | - image .network-icon
-    | - label .excellent .good .weak .none
+    | - label .excellent .good .weak .none 
 ```
 
-## Notifications (Button)
+## Network (Popup)
 ```
-| - button .notification-center
+| - popup .network-popup
+  | - box .network-control-center
+    | - label no-class (Shows 'NetworkManager disabled' when necessary)
+    | - box no-class (Contains toggles for overall functionality)
+      | - checkbutton no-class (Toggle networking state)
+      | - checkbutton no-class (Toggle WIFI state)
+      | - checkbutton no-class (Toggle Mobile Data state, if possible)
+    | - box no-class (Shows Mobile Carriers, if possible)
+      | + box .device (One per Mobile device)
+        | - box no-class
+          | - image no-class (Shows mobile carrier state)
+          | - label no-class (Shows mobile carrier name)
+        | - revealer no-class (unused)
+    | - box no-class (Shows Wifi Devices, is possible)
+      | + box .device (One per Wifi device)
+        | - box no-class
+          | - image no-class (Shows Wifi state)
+          | - label no-class (Shows Wifi access point name)
+        | - revealer no-class
+          | - box no-class
+            | + box .access-point .f900mhz .f2-4ghz .f5ghz .f6ghz .f45ghz .f60ghz .secure .insecure .has-password (One per reachable access point. Optional classes show frequency, security, and if the user already has a PSK provided for this AP)
+              | - overlay no-class
+                | - image no-class (Shows Wifi access point state)
+                | - image .security (Shows Wifi security state)
+              | - label no-class (Access point name)
+              | - label .band (Access point frequency)
+    | - box no-class (Shows Wired Devices)
+      | + box .device (One per Wired device)
+        | - box no-class
+          | - image no-class (Shows Wired state)
+          | - label no-class (Shows Wired name)
+        | - revealer no-class (unused)
+    | - box no-class (Shows Bluetooth Devices)
+      | + box .device (One per Bluetooth Device)
+        | - box no-class
+          | - image no-class (Shows Bluetooth state)
+          | - label no-class (Shows Bluetooth name)
+        | - revealer no-class (unused)
+    | - box no-class (Shows VPN Devices)
+      | + box .vpn .active (One per VPN configured)
+        | - image no-class (Shows VPN static image)
+        | - label no-class (Shows VPN name)
+              
+```
+
+## Notifications
+```
+| - box .notification-center
   | - image no-class
 ```
 
@@ -212,14 +259,14 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ## Tray
 ```
 | - box .tray
-  | + button .tray-button
+  | + box .tray-button
     | - box no-class
       | - image no-class
 ```
 
 ## Volume (Button)
 ```
-| - button .volume
+| - box .volume
   | - image no-class
 ```
 
@@ -233,15 +280,22 @@ Segments of the tree using `+` in place of `-` indicate multiples of the element
 ```
 | - scrolledwindow .window-list
   | - box no-class
-    | + button .window-button .activated .minimized .maximized
+    | + box .window-button .activated .minimized .maximized (One per toplevel window on output)
       | - box no-class
         | - image no-class
         | - label no-class
 ```
 
+## Window list (tooltip content)
+```
+| - box no-class
+  | - picture no-class 
+```
+
 ## Mixer (Button)
 ```
-| - popoverbutton .mixer .widget-icon
+| - box .mixer .widget-icon
+  | - image no-class
 ```
 
 ## Mixer (Popover)
