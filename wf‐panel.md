@@ -94,6 +94,51 @@ Inverts the battery icon colors if enabled. Enabled by default.
 
 Sets the font for battery information label. `default` value means that the font from the current GTK theme is used. The default value is `default`.
 
+### `brightness`
+
+Controls the brightness level of screens. Supports integrated screens of devices and (most) external monitors plugged in with HDMI/DP/USB-C.
+
+Shows a popover when clicked with a slider for each available screen.
+
+The widget tries to match the screen with the output the panel is on to isolate it’s slider, show it’s current brightness with the icon, and change it’s brightness when scrolling on the widget. 
+
+#### Troubleshooting
+
+If a screen doesn’t appear in the widget, it is likely to be one of the following problems :
+- for integrated screens, your hardware simply isn’t supported by the operating system. Check if the device exists in sysfs (`ls /sys/class/backlight`)
+- for integrated screens (devices exposed in sysfs), your user may lacks the permissions necessary to change the brightness (writing to `/sys/class/backlight/<device>/brightness`). In this case, check the permissions and groups of your user, on non-systemd/non-elogind systems, you probably need to add yourself to the `video` group, or may need to register your own udev rule.
+- for external monitors, it is known some USB hubs mess with MCCS support. If your setup uses hubs or adapters, try without them.
+- for external monitors, they simply may not support MCCS, although it is supported by most recent monitors with the previously mentioned connection.
+- similarly, `[ddcutil](https://github.com/rockowitz/ddcutil)` itself might have some problems with it. Run `ddcutil detect` and check the output to know if your monitor is supported. If yes, please open an issue on wf-shell. If not, this is likely an issue with ddcutil.
+
+#### `brightness_popup_on_change`
+
+When a monitor’s brightness changes, it’s widget pops out it’s slider. Set to this `false` to disable this behavior. Defaults to `true`.
+
+#### `brightness_popup_timeout`
+
+Number of seconds that the popup will appear for. Defaults to `2.5`.
+
+#### `brightness_slider_length`
+
+Change the length of the brightness sliders. Defaults to `300`.
+
+#### `brightness_scroll_sensitivity`
+
+Multiplier to the brightness change when scrolling. Default is `1`.
+
+#### `brightness_invert_scroll`
+
+Inverts which direction to scroll to lower/raise the brightness. Defaults to `false`.
+
+#### `brightness_spacing`
+
+Internal spacing of the popover. Defaluts to `8`.
+
+#### `brightness_icon_size`
+
+The size of the icon. Defaults to `0`.
+
 ### `clock`
 
 Displays the current datetime. Shows a popup with a simple calendar widget on click.
