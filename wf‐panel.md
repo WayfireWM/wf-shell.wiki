@@ -367,9 +367,9 @@ Inverts which direction to scroll to lower/raise the volume. Defaults to `false`
 
 By default, the icons to mute/set devices as default are on the right. Set to this `true` to show them on the left. Defaults to `false`.
 
-#### `mixer_stack_categories`
+#### `mixer_layout`
 
-Gives a vertical layout to the mixer, where categories are stacked on top of each other. Defaults to `false`.
+Type of layout in which to arrange the mixer. The `horizontal` and `vertical` styles are available. Defaults to `horizontal`.
 
 #### `mixer_spacing`
 
