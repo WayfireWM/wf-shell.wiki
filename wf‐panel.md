@@ -178,6 +178,7 @@ Time in seconds, sets how often the command is launched to get a new output and 
 ##### `command_output_icon_<name>`
 
 The icon name to be shown. Leave empty to hide the icon. The default value is `text-x-script`.
+Optionally, using the full file path, instead of just the icon name, will allow the icon to be updated at each interval set in command_output_period_<name>. This is useful if you want the icon to update when the command output changes. 
 
 ##### `command_output_icon_size_<name>`
 
