@@ -29,9 +29,21 @@ Same as `widgets_left`, but in the center. The default value is `none`.
 
 Same as `widgets_left`, but on the right side. The default value is `volume network battery clock`.
 
+### `full_span`
+
+Wether the panel should extend all the way to the left and right edges of the screen; or top and bottom depending on it’s position. Defaults to `true`.
+
+### `center`
+
+Ensure the panel’s contents are always centered on the `widgets_center`. Defaults to `false`. 
+
 ### `minimal_height`
 
 Sets the minimal height of the panel. The default value is `24`.
+
+### `minimal_width`
+
+Sets the minimal width of the panel. The default value is `24`.
 
 ### `autohide`
 
@@ -39,15 +51,39 @@ Enables autohide mode. If enabled, the panel automatically hides and shows when 
 
 ### `autohide_duration`
 
-Sets the autohide/show duration.
+Sets the duration of the animation to autohide/show the panel, in miliseconds. Defaults to `300`.
+
+### `autohide_show_delay`
+
+Amount of time the cursor needs to be in the hotspot before showing. Defaults to `300`
+
+### `autohide_hide_delay`
+
+Amount of time the cursor needs to be out of the hotspot before hiding. Defaults to `500`
+
+### `outputs`
+
+Outputs on which to show a panel instance. A comma separated list of output names on which to show panel instances. Set to * wildcard for all outputs, which is the default.
 
 ### `position`
 
-Sets the position of the panel. Currently only values `top` and `bottom` (edges) are available. The default value is `top`.
+Sets which edge the panel is attached to between `top`, `left`, `right` and `bottom`. The default value is `top`. Most widgets adopt a vertical-friendly layout when the panel is put on the left or right.
 
-### `edge_offset`
+### `edge_margin`
+
+Sets some empty space between the panel and the edge it is attached to. Defaults to `0`.
+
+### `mirror_margin`
+
+If autohide is disabled, apply the margin both to the screen edge and the windows. Defaults to `true`.
+
+### `edge_hotspot_size`
 
 Sets the distance between cursor and the edge of the screen that causes the panel to show if it's hidden. The default value is 20.
+
+### `adjacent_edge_hotspot_size`
+
+Hotspots for showing a hidden panel are placed on the edges of outputs that are adjacent to the edge of the window it is placed on. Controls their size. Defaults to `20`.
 
 ### `layer`
 
@@ -58,6 +94,14 @@ Sets the z-depth of the panel. Available values are:
  - `overlay`
 
 Applications windows typically are on the `top` layer. The default value is `top`.
+
+### `force_show_popup`
+
+When the panel has a popup, show it over other windows, even if it and the panel would be hidden otherwise. Defaults to `true`.
+
+### `menus_change_motion`
+
+When a widget has a popup open, hovering over other widgets that have one will cause them to pop out and hide the previous one. Defaults to `false`.
 
 ### `background_color`
 
@@ -76,15 +120,14 @@ Shows battery information.
 #### `battery_status`
 
 Specify what information is displayed. Possible values:
- - `0` — only icon
- - `1` — icon and battery percentage
- - `2` — icon, percentage and remaining (dis)charging time 
-
-The default value is `1`. 
+ - `icon` — only icon
+ - `percentage` — icon and battery percentage
+ - `full` — icon, percentage and remaining (dis)charging time 
+ - `percentage_overlay` — similar to `percentage`, but the number is overlaid on the icon
 
 #### `battery_icon_size`
 
-Sets the icon size. The default value is `32`.
+Sets the icon size. The default value is `0`, following the panel’s.
 
 #### `battery_icon_invert`
 
@@ -96,7 +139,7 @@ Sets the font for battery information label. `default` value means that the font
 
 ### `brightness`
 
-Controls the brightness level of screens. Supports integrated screens of devices and (most) external monitors plugged in with HDMI/DP/USB-C.
+Controls the brightness level of screens. Supports integrated screens of devices and (most) external monitors plugged in with HDMI/DP/USB-C if wf-shell was compiled with ddcutil.
 
 Shows a popover when clicked with a slider for each available screen.
 
@@ -108,7 +151,7 @@ If a screen doesn’t appear in the widget, it is likely to be one of the follow
 - for integrated screens, your hardware simply isn’t supported by the operating system. Check if the device exists in sysfs (`ls /sys/class/backlight`)
 - for integrated screens (devices exposed in sysfs), your user may lacks the permissions necessary to change the brightness (writing to `/sys/class/backlight/<device>/brightness`). In this case, check the permissions and groups of your user, on non-systemd/non-elogind systems, you probably need to add yourself to the `video` group, or may need to register your own udev rule.
 - for external monitors, it is known some USB hubs mess with MCCS support. If your setup uses hubs or adapters, try without them.
-- for external monitors, they simply may not support MCCS, although it is supported by most recent monitors with the previously mentioned connection.
+- for external monitors, they simply may not support MCCS, although it is supported by most recent monitors with the previously mentioned connectivity.
 - similarly, `[ddcutil](https://github.com/rockowitz/ddcutil)` itself might have some problems with it. Run `ddcutil detect` and check the output to know if your monitor is supported. If yes, please open an issue on wf-shell. If not, this is likely an issue with ddcutil.
 
 #### `brightness_popup_on_change`
@@ -133,11 +176,11 @@ Inverts which direction to scroll to lower/raise the brightness. Defaults to `fa
 
 #### `brightness_spacing`
 
-Internal spacing of the popover. Defaluts to `8`.
+Internal spacing of the popover. Defaults to `8`.
 
 #### `brightness_icon_size`
 
-The size of the icon. Defaults to `0`.
+The size of the icon. The default value is `0`, following the panel’s.
 
 ### `clock`
 
@@ -182,7 +225,7 @@ Optionally, using the full file path, instead of just the icon name, will allow 
 
 ##### `command_output_icon_size_<name>`
 
-Sets the icon size. The default value is `32`.
+Sets the icon size. The default value is `0`, following the panel’s.
 
 ##### `command_output_icon_position_<name>`
 
@@ -210,21 +253,49 @@ Each launcher can be loaded from a `.desktop` file with `launcher_<name> = XXX.d
 
 Provides a menu with a list of detected applications, a search bar and logout button.
 
-#### `menu_fuzzy_search`
-
-Enable fuzzy search. Enabled by default.
-
 #### `menu_icon`
 
 Sets the name of the icon displayed on the panel. Leave empty to use wayfire's icon.
 
+#### `menu_icon_size`
+
+The size of the icon. The default value is `0`, following the panel’s.
+
+#### `menu_item_icon_size`
+
+The size of the icons of the applications in the launcher window. Defaults to `48`.
+
+#### `menu_category_icon_size`
+
+Size of the category icons in the launcher. Defaults to `48`.
+
+#### `menu_item_spacing`
+
+Space between menu launcher items. Defaults to `8`.
+
+#### `menu_min_category_width`
+
+Minimum width for categories. Defaults to `200`.
+
 #### `menu_min_content_width`
 
-Sets the minimum content width. The default value is `500`.
+Minimum width for the launcher applications list. Defaults to `500`.
 
 #### `menu_min_content_height`
 
-Sets the minimum content height. The default value is `500`.
+Minimum height for the launcher applications list. Defaults to `500`.
+
+#### `menu_list`
+
+Show the launcher window as a list. Defaults to `false`.
+
+#### `menu_show_categories`
+
+Show application caterogier
+
+#### `menu_fuzzy_search`
+
+Enable fuzzy search. Enabled by default.
 
 #### `menu_logout_command`
 
@@ -259,7 +330,7 @@ Sets if critical notification are shown in "Do Not Disturb" mode. Enabled by def
 
 #### `notifications_icon_size`
 
-Sets the icon size. The default value is `32`.
+Sets the icon size. The default value is `0`, following the panel’s.
 
 ### `network`
 
@@ -268,11 +339,8 @@ Displays the network connection information: a status icon and a text label.
 #### `network_status`
 
 Sets the content of the label:
- - `0` — no text
- - `1` — connection name (e.g. WiFi Network name)
- - `2` ­— connection name with IP (displaying IP not implemented currently)
-
-Th default value is `1`.
+ - `none` — no text
+ - `connection` — connection name (e.g. WiFi Network name)
 
 #### `network_status_font`
 
@@ -280,7 +348,7 @@ Sets the font of the text. The default value is `default`.
 
 #### `network_icon_size`
 
-Sets the size of the status icon. The default value is `32`.
+Sets the size of the status icon. The default value is `0`, following the panel’s.
 
 #### `network_icon_invert_color`
 
@@ -308,13 +376,13 @@ System tray: an area with icons provided by applications to interact with them f
 
 _Hint_: add `blueman-applet` and `nm-applet` to Wayfire's [autostart list](https://github.com/WayfireWM/wayfire/wiki/Configuration#autostart) to get bluetooth and network indicators in the tray.
 
-#### `tray_smooth_scrolling_threshold`
-
-Sets the threshold to be used when for smooth scrolling. A technical thing, probably you don't care about it. The default value is `5`. 
-
 #### `tray_icon_size`
 
-Sets the size of the tray item's icons. The default value is `32`.
+Sets the size of the tray item's icons. The default value is `0`, following the panel’s.
+
+#### `tray_spacing`
+
+Number of rows (in horizontal panels) or columns (in vertical panels) in tray widget.
 
 #### `tray_menu_on_middle_click`
 
@@ -330,7 +398,11 @@ Sets the timeout in seconds for the popup with is displayed when the volume leve
 
 #### `volume_icon_size`
 
-Sets the icon size. The default value is `32`.
+Sets the icon size. The default value is `0`, following the panel’s.
+
+#### `volume_scroll_sensitivity`
+
+Sensitivity for the scroll-to-change-volume. Accepts negative values. Defaults to `0.05`.
 
 ### `mixer`
 
@@ -387,17 +459,33 @@ Please note muting is not available for the left click. Left click defaults to `
 
 #### `mixer_icon_size`
 
-The size of the icons shown in the mixer and in the panel. Defaults to `0`.
+The size of the icons shown in the mixer and in the panel. The default value is `0`, following the panel’s.
 
 #### `mixer_popup_icon_size`
 
-The size of icons to be shown in the full mixer view. Defaults to `0`.
+The size of icons to be shown in the full mixer view. The default value is `0`, following the panel’s.
 
 ### `window-list`
 
-Displays a list of buttons representing currently open windows. Left click the button to minimize/unminimize the window. Right click activates a basic context menu. Drag-and-move the buttons to rearrange them.
+Displays a list of buttons representing currently open windows. Left click the button to minimize/unminimize the window. Right click activates a basic context menu. Drag-and-move the buttons to rearrange them. Please note this widget doesn’t currently play nice to vertical panels.
 
-### `workspace-switcher`
+#### `middle_click_close`
+
+Use middle click to close windows. Defaults to `false`.
+
+#### `window_list_size`
+
+The horizontal size of the window-list. Defaults to 192.
+
+#### `window_list_icon_size`
+
+The size of the window list in the direction of the panel, but since it doesn’t really currently work with vertical panels, effectively the height. Defaults to `16`.
+
+#### `window_list_live_window_previews`
+
+Enable live window previews when hovering over application buttons in the window list instead of the title tooltip. Requires the compositor to support the ext-toplevel and toplevel capture protocols.
+
+### workspace-switcher`
 
 Requires the Wayfire IPC plugin to be enabled. Provides a representation of the workspaces and windows opened on them and allows switching between workspaces by clicking on their representation.
 
@@ -408,9 +496,9 @@ The following modes are available:
 - `grid` displays all workspaces in a grid. At a high amount of vertical workspaces or small panel sizes, it can get hard to use.
 - `grid_popover` similar to the `grid`, but the widget itself only shows a representation that, on click, pops out a popup containing the representation of the workspaces that can be navigated with.
 
-#### `workspace_switcher_target_height`
+#### `workspace_switcher_target_size.
 
-The target height that the widget takes in the panel. The width is deduced by the output’s dimensions. In `grid_popover` mode, this is also the size that each output in the popup takes. Defaults to `0`, which matches the panel’s minimal height setting.
+The target height that the widget takes in the panel. The width is deduced by the output’s dimensions. In `grid_popover` mode, this is also the size that each output in the popup takes. Defaults to `0`, which matches the panel’s minimal size setting.
 
 #### `workspace_switcher_render_views`
 
