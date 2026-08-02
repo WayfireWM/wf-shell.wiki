@@ -16,5 +16,6 @@ Timeout for a single image if there are more than one image.
 
 Randomized the order of images.
 
-### `preserve_aspect`
+### `fill_mode`
 
+How wf-background should fill out the background. Recognised values : `stretch`, `fill_and_crop`, `preserve_aspect`. Defaults to `stretch`.
