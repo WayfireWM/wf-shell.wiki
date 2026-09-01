@@ -150,6 +150,7 @@ The widget tries to match the screen with the output the panel is on to isolate 
 If a screen doesn’t appear in the widget, it is likely to be one of the following problems :
 - for integrated screens, your hardware simply isn’t supported by the operating system. Check if the device exists in sysfs (`ls /sys/class/backlight`)
 - for integrated screens (devices exposed in sysfs), your user may lacks the permissions necessary to change the brightness (writing to `/sys/class/backlight/<device>/brightness`). In this case, check the permissions and groups of your user, on non-systemd/non-elogind systems, you probably need to add yourself to the `video` group, or may need to register your own udev rule.
+- similarly, for external monitors, your user needs to be able to write to i2c devices. Systemd/elogind systems should have this working out of the box, as well as the following udev rule : `KERNEL=="i2c-[0-9]*", SUBSYSTEM=="i2c-dev", GROUP="video", MODE="0660"`
 - for external monitors, it is known some USB hubs mess with MCCS support. If your setup uses hubs or adapters, try without them.
 - for external monitors, they simply may not support MCCS, although it is supported by most recent monitors with the previously mentioned connectivity.
 - similarly, `[ddcutil](https://github.com/rockowitz/ddcutil)` itself might have some problems with it. Run `ddcutil detect` and check the output to know if your monitor is supported. If yes, please open an issue on wf-shell. If not, this is likely an issue with ddcutil.
