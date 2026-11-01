@@ -389,6 +389,10 @@ Number of rows (in horizontal panels) or columns (in vertical panels) in tray wi
 
 "Swaps" middle-click and right-click so that middle-click opens an item's context menu and right-click triggers its secondary action. Disabled by default.
 
+#### `prefer_symbolic_tray_icons`
+
+Uses symbolic icons for system tray items when available.  Default is `false`
+
 ### `volume`
 
 Displays the volume state. Shows a popup with a current volume level when it's changed.
