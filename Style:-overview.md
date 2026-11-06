@@ -178,12 +178,12 @@ Anything in brackets after classes is a explanation of the contents of the widge
     | - scrolledwindow .app-list-scroll
       | - box no-class
         | - flowbox .app-list
-          | + flowboxchild .app-button (One each for every filtered app launcher)
-            | - eventbox no-class
+          | + flowboxchild (One each for every filtered app launcher)
+            | - overlay .app-button
               | - box no-class
-                | - image no-class
+                | - image .default-icon
                 | - label no-class
-            | - button .app-button-extras
+            | - menubutton .app-button-extras
     | - entry .app-search
     | - box no-class
       | - button no-class (logout)
